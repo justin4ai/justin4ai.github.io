@@ -17,7 +17,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
 
   <link rel="canonical" href="/">
   <meta property="og:site_name" content="Junyeong Ahn">
@@ -28,923 +28,934 @@
   <title>Junyeong Ahn</title>
 
   <style>
-    :root {
-      --bg: #ffffff;
-      --bg-elev: #ffffff;
-      --ink: #111418;
-      --ink-soft: #3b4148;
-      --muted: #6b7280;
-      --line: #ececea;
-      --accent: #2a6df4;
-      --accent-soft: #eaf1ff;
-      --card-line: #e3e5e9;
-      --radius: 14px;
-      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
-      --shadow-md: 0 6px 20px rgba(16, 24, 40, 0.06);
-    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-    * { box-sizing: border-box; }
+    :root {
+      --accent: #2a6df4;
+      --accent-light: #eaf1ff;
+      --accent-dark: #1d4fc4;
+      --accent-line: #a9c6ff;
+      --text: #111418;
+      --text-secondary: #6b7280;
+      --bg: #ffffff;
+      --bg-subtle: #f8f9fb;
+      --bg-card: #f5f6f8;
+      --border: #e6e8ec;
+      --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.04);
+      --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.06);
+      --shadow-lg: 0 8px 24px rgba(16, 24, 40, 0.08);
+      --radius: 12px;
+    }
 
     html { scroll-behavior: smooth; }
 
-    html, body {
-      margin: 0;
-      padding: 0;
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      color: var(--text);
       background: var(--bg);
-      color: var(--ink);
-      font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-      font-size: 15.5px;
-      line-height: 1.6;
-      letter-spacing: -0.005em;
+      line-height: 1.7;
+      font-size: 15px;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-    a:hover { border-bottom-color: var(--accent); }
+    a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+    a:hover { color: var(--accent-dark); }
 
-    h1, h2, h3, h4 {
-      font-family: 'Inter Tight', sans-serif;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin: 0;
-    }
-
-    .topnav {
+    /* ── Top Navbar ── */
+    .navbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: saturate(180%) blur(12px);
-      -webkit-backdrop-filter: saturate(180%) blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .topnav-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 14px 48px;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      font-family: 'Newsreader', 'Georgia', serif;
-      font-weight: 500;
-      font-size: 20px;
-      color: var(--ink);
-      letter-spacing: -0.005em;
-    }
-    .brand:hover { border-bottom-color: transparent; color: var(--accent); }
-    .nav-links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      gap: 6px;
-    }
-    .nav-links a {
-      color: var(--ink-soft);
-      font-size: 14px;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 8px;
-      border-bottom: none;
-    }
-    .nav-links a:hover {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-bottom: none;
+      height: 60px;
     }
 
-    .page {
+    .navbar .site-name {
+      font-family: 'Playfair Display', 'Georgia', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .navbar nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .navbar nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: all 0.2s;
+      position: relative;
+      white-space: nowrap;
+    }
+    .navbar nav a:hover,
+    .navbar nav a.active {
+      color: var(--text);
+    }
+    .navbar nav a.active::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
+    /* ── Page Container ── */
+    .page-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 48px 80px;
+    }
+
+    /* ── Two-Column Layout ── */
+    .two-col {
       display: grid;
       grid-template-columns: 280px 1fr;
       gap: 48px;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 48px;
-      min-height: calc(100vh - 54px);
+      align-items: start;
     }
 
-    .sidebar {
+    /* ── Left Column (Profile) ── */
+    .profile {
       position: sticky;
-      top: 54px;
-      align-self: start;
-      height: calc(100vh - 54px);
-      padding: 36px 0 28px 0;
-      background: var(--bg);
-      overflow-y: auto;
-      text-align: center;
+      top: 84px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      text-align: center;
     }
 
-    .main {
-      padding: 36px 0 64px 0;
-      min-width: 0;
-    }
-
-    .avatar-wrap {
+    .avatar-frame {
       width: 220px;
       height: 220px;
       border-radius: 50%;
       overflow: hidden;
+      border: 3px solid var(--accent);
       margin-bottom: 24px;
       box-shadow: var(--shadow-md);
-      border: 3px solid var(--accent);
     }
-    .avatar-wrap img {
+
+    .avatar-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .name {
-      font-family: 'Newsreader', 'Georgia', serif;
-      font-weight: 500;
-      font-size: 32px;
-      letter-spacing: -0.01em;
-      line-height: 1.15;
-      margin-bottom: 14px;
+    .profile h1 {
+      font-family: 'Playfair Display', 'Georgia', serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
     }
 
-    .role {
-      color: var(--ink-soft);
-      font-size: 15px;
+    .profile .role {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
       margin-bottom: 4px;
     }
 
-    .affiliation {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 22px;
-    }
-    .affiliation a { color: var(--ink-soft); border-bottom: 1px dotted var(--muted); }
-    .affiliation a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-
-    .contact-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 20px 0;
-      font-size: 14px;
-    }
-    .contact-list li {
+    .inst-logos {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      color: var(--ink-soft);
-      padding: 5px 0;
+      gap: 20px;
+      margin-bottom: 20px;
     }
-    .contact-list i {
-      width: 16px;
-      color: var(--muted);
-      text-align: center;
-    }
+    .inst-logos img { display: block; height: auto; }
 
-    .social {
+    .social-links {
       display: flex;
       gap: 10px;
-      margin-top: 8px;
+      flex-wrap: wrap;
       justify-content: center;
+      margin-bottom: 28px;
     }
-    .social a {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      background: #fff;
-      border: 1px solid var(--card-line);
-      display: inline-flex;
+
+    .social-links a {
+      width: 36px; height: 36px;
+      display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--ink-soft);
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
     }
-    .social a:hover {
-      color: var(--accent);
+    .social-links a:hover {
+      background: var(--accent);
+      color: #fff;
       border-color: var(--accent);
-      background: var(--accent-soft);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
     }
 
-    .interest-card {
-      margin-top: 22px;
-      padding: 14px 16px;
-      background: #fff;
-      border: 1px solid var(--card-line);
-      border-radius: 12px;
-      box-shadow: var(--shadow-sm);
-      text-align: center;
+    .research-interests {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 20px 24px;
       width: 100%;
+      text-align: left;
     }
-    .interest-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
+
+    .research-interests h3 {
+      font-family: 'Playfair Display', 'Georgia', serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
+
     .interest-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
+      gap: 8px;
     }
+
     .interest-tag {
-      font-size: 12.5px;
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: 12px;
       font-weight: 500;
-      color: var(--ink-soft);
-      background: var(--bg);
-      border: 1px solid var(--line);
-      padding: 3px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
     }
-    .interest-tag.accent {
-      border-color: #a9c6ff;
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
+
+    /* ── Right Column (Content) ── */
+    .content { min-width: 0; }
 
     section {
       margin-bottom: 48px;
       scroll-margin-top: 80px;
     }
 
-    .section-title {
-      font-size: 13px;
-      font-weight: 600;
-      font-family: 'Inter Tight', sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .section-title::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--line);
-    }
-
-    .sec-h {
-      font-family: 'Newsreader', 'Georgia', serif;
-      font-weight: 500;
+    section h2 {
+      font-family: 'Playfair Display', 'Georgia', serif;
       font-size: 26px;
-      line-height: 1.25;
-      margin: 0 0 16px 0;
-      letter-spacing: -0.005em;
-      color: var(--ink);
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: -0.3px;
+      color: var(--text);
     }
-    .about-p {
-      color: var(--ink-soft);
-      font-size: 16px;
+
+    /* ── About ── */
+    .about-text p {
+      max-width: 660px;
+      font-size: 15px;
       line-height: 1.75;
-      margin: 0 0 14px 0;
-      max-width: 680px;
     }
+    .about-text p + p { margin-top: 14px; }
 
-    .edu-list {
-      list-style: none;
-      padding: 0;
-      margin: 12px 0 0 0;
+    /* ── News ── */
+    .news-list { list-style: none; }
+    .news-list li {
+      padding: 10px 0 10px 18px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
     }
-    .edu-item {
-      display: flex;
-      gap: 16px;
-      padding: 14px 0;
-      border-top: 1px solid var(--line);
+    .news-list li:last-child { border-bottom: none; }
+    .news-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
     }
-    .edu-item:last-child { border-bottom: 1px solid var(--line); }
-    .edu-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .edu-title { font-weight: 600; color: var(--ink); }
-    .edu-meta { color: var(--muted); font-size: 14px; margin-top: 2px; }
+    .news-list strong { font-weight: 600; }
+    .news-list strong.news-venue { color: var(--accent); }
 
-    .exp-items { display: flex; flex-direction: column; gap: 14px; }
-    .exp-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      padding: 18px 22px;
-      background: #fff;
-      border: 1px solid var(--card-line);
-      border-radius: 16px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    .news-year {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-light);
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: 1px;
     }
-    .exp-item:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+    .news-new {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+    .news-hf {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: #fff0dc;
+      border: 1px solid #f5b968;
+      color: #b45f00;
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: 4px;
+      vertical-align: 1px;
+      white-space: nowrap;
+    }
+    .news-hf:hover { background: #ffe3c0; color: #b45f00; }
+
+    /* ── Experience ── */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .exp-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .exp-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
     .exp-logo {
-      width: 56px;
-      height: 56px;
-      padding: 6px;
-      flex-shrink: 0;
+      width: 44px; height: 44px;
+      padding: 4px;
+      border-radius: 10px;
       object-fit: contain;
       background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 10px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
     }
-    .exp-item .exp-date { display: block; margin: 2px 0 6px 0; }
+    .exp-card .exp-date { display: block; margin: 2px 0 6px 0; }
 
-    .exp-list {
-      list-style: none;
-      padding: 4px 0 16px 0;
-      margin: 0;
-    }
+    .exp-list { list-style: none; }
     .exp-row {
       display: grid;
       grid-template-columns: 130px 1fr;
       gap: 16px;
       align-items: baseline;
       padding: 10px 0;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--border);
     }
     .exp-list .exp-row:first-child { border-top: none; }
     .exp-date {
-      color: var(--muted);
-      font-size: 11.5px;
-      font-family: 'JetBrains Mono', monospace;
-      letter-spacing: -0.02em;
+      color: #94a3b8;
+      font-size: 12px;
       white-space: nowrap;
     }
-    .exp-org {
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .exp-place {
-      color: var(--muted);
-      font-weight: 400;
-      font-size: 14px;
-    }
-    .exp-pos {
-      color: var(--ink-soft);
-      font-size: 14px;
-      margin-top: 2px;
-    }
-
-    .exp-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .exp-grid .exp-item {
-      flex-direction: column;
-      gap: 12px;
-      padding: 18px;
-    }
+    .exp-org { font-weight: 600; color: var(--text); font-size: 15px; }
+    .exp-place { color: var(--text-secondary); font-size: 14px; }
+    .exp-pos { color: var(--text-secondary); font-size: 14px; margin-top: 2px; }
 
     .year-group { margin-bottom: 28px; }
     .year-label {
-      font-family: 'Inter Tight', sans-serif;
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--text-secondary);
       margin: 10px 0 4px 0;
     }
-    .pub-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
-    .pub-item {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 18px;
-      padding: 18px 20px;
-      background: #fff;
-      border: 1px solid var(--card-line);
-      border-radius: 16px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .pub-item:hover {
-      transform: scale(1.015);
-      background: #f3f7ff;
-      border-color: var(--accent);
-      box-shadow: var(--shadow-md);
-    }
-    .pub-thumb {
-      width: 120px;
-      aspect-ratio: 4 / 3;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #f3f3f0;
-      border: 1px solid var(--line);
-    }
-    .pub-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .pub-title {
-      font-family: 'Inter Tight', sans-serif;
-      font-weight: 600;
-      font-size: 17px;
-      line-height: 1.35;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin: 0 0 6px 0;
-    }
-    .pub-authors {
-      color: var(--ink);
-      font-size: 14.5px;
-      margin: 0 0 6px 0;
-    }
-    .pub-authors strong { color: var(--ink); font-weight: 700; }
-    .pub-authors a { color: inherit; border-bottom: 1px dotted var(--ink); }
-    .pub-authors a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-    .pub-venue {
-      color: var(--ink);
-      font-size: 13.5px;
-      font-style: normal;
-      font-weight: 500;
-      margin: 0 0 10px 0;
-    }
-    .pub-links { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pub-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      padding: 4px 10px;
-      border: 1px solid var(--card-line);
-      border-radius: 999px;
-      color: var(--ink-soft);
-      background: #fff;
-    }
-    .pub-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-    #publications .pub-item,
-    #ongoing .pub-item {
-      grid-template-columns: 240px 1fr;
-      gap: 24px;
-      padding: 22px 24px;
-    }
-    #publications .pub-thumb,
-    #ongoing .pub-thumb {
-      width: 240px;
-      aspect-ratio: 16 / 9;
-      align-self: start;
-    }
-    #publications .pub-thumb img,
-    #publications .pub-thumb video,
-    #ongoing .pub-thumb img,
-    #ongoing .pub-thumb video {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .news-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .news-list li {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      padding: 6px 0;
-      color: var(--ink-soft);
-      font-size: 15px;
-      line-height: 1.6;
-    }
-    .news-list strong { color: var(--ink); font-weight: 600; }
-    .news-list a { color: var(--accent); }
-    .news-date {
-      flex: 0 0 auto;
-      min-width: 76px;
-      text-align: center;
-      padding: 1px 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid #a9c6ff;
-      color: var(--accent);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-    .news-list li.old .news-date {
-      background: var(--bg);
-      border-color: var(--line);
-      color: var(--muted);
-    }
-    .news-text { flex: 1 1 auto; }
-    .news-hf {
-      flex: 0 0 auto;
-      margin-left: auto;
-      padding: 0 8px;
-      border-radius: 999px;
-      background: #fff0dc;
-      border: 1px solid #f5b968;
-      color: #b45f00;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .news-hf:hover { background: #ffe3c0; border-bottom-color: #f5b968; }
-    .news-hf + .news-new { margin-left: 0; }
-    .news-new {
-      flex: 0 0 auto;
-      margin-left: auto;
-      padding: 0 7px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-    @media (max-width: 640px) { .news-list li { flex-wrap: wrap; gap: 4px 10px; } .news-new, .news-hf { margin-left: 0; } }
 
-    .badge {
-      display: inline-block;
+    .mentee-list { list-style: none; font-size: 15px; line-height: 1.7; }
+    .mentee-list li { padding: 4px 0; }
+    .mentee-list strong { font-weight: 700; }
+    .mentee-proj { list-style: "- "; padding-left: 18px; margin: 2px 0 0 0; }
+    .mentee-proj li { padding: 1px 0; }
+
+    /* ── Publications ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 { margin-bottom: 0; }
+
+    .pub-filter {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .pub-filter button {
+      border: none;
+      background: transparent;
+      font-family: inherit;
       font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0;
-      padding: 2px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 4px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pub-filter button:hover { color: var(--text); }
+    .pub-filter button.active {
       background: var(--bg);
-      color: var(--muted);
+      color: var(--accent-dark);
+      box-shadow: var(--shadow-sm);
     }
-    .badge-accepted {
-      background: var(--accent-soft);
-      border-color: #a9c6ff;
-      color: var(--accent);
-    }
-    .badge-hf {
-      background: #fff8d6;
-      border-color: #ecd361;
-      color: #7a5d00;
-    }
-    .badge-review {
-      background: #fff4e0;
-      border-color: #f0cf94;
-      color: #9a5b00;
-    }
-    .pub-desc {
-      color: var(--ink);
-      font-size: 13.5px;
-      line-height: 1.6;
-      margin: 10px 0 0 0;
-    }
+
     .pub-note {
-      color: var(--muted);
+      color: var(--text-secondary);
       font-size: 13px;
       margin: 0 0 14px 0;
     }
 
-    .mentee-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      color: var(--ink);
-      font-size: 15.5px;
-      line-height: 1.7;
+    .pub {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.2s, transform 0.2s;
     }
-    .mentee-list li { padding: 4px 0; }
-    .mentee-list strong { font-weight: 700; }
-    .mentee-proj {
-      list-style: "- ";
-      padding-left: 18px;
-      margin: 2px 0 0 0;
+    .pub:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
     }
-    .mentee-proj li { padding: 1px 0; }
+    .pub.filtered-out { display: none; }
 
-    .proj-bullets {
-      list-style: disc;
-      padding-left: 18px;
-      margin: 4px 0 0 0;
-      color: var(--ink-soft);
-      font-size: 14.5px;
+    .pub.highlight {
+      border-left: 4px solid var(--accent);
+      background: linear-gradient(135deg, var(--accent-light) 0%, #f6f9ff 100%);
+      box-shadow: var(--shadow-sm);
+    }
+    .pub.highlight:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pub-inner {
+      display: flex;
+      gap: 24px;
+    }
+
+    .pub-img {
+      flex-shrink: 0;
+      width: 240px;
+      display: flex;
+      align-items: flex-start;
+    }
+    .pub-img img,
+    .pub-img video {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .pub-body { flex: 1; min-width: 0; }
+
+    .pub-body h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .pub-body .authors {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
       line-height: 1.55;
     }
-    .proj-bullets li { margin-bottom: 4px; }
-    .proj-bullets li:last-child { margin-bottom: 0; }
+    .pub-body .authors strong { color: var(--accent-dark); font-weight: 600; }
 
-    #projects .pub-thumb img {
-      transform: scale(2);
-      transform-origin: top left;
-    }
-
-    footer {
-      margin-top: 60px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
+    .pub-body .venue {
       font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .badge-hf {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 4px;
+      margin-left: 4px;
+      background: #fff8d6;
+      border-color: #ecd361;
+      color: #7a5d00;
+    }
+    .badge-hf:hover { color: #7a5d00; }
+
+    .pub-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .pub-links a {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      color: var(--accent);
+      transition: all 0.2s;
+    }
+    .pub-links a:hover {
+      background: var(--accent);
+      color: #fff;
     }
 
-    .sidebar::-webkit-scrollbar { width: 6px; }
-    .sidebar::-webkit-scrollbar-thumb { background: transparent; border-radius: 3px; }
-    .sidebar:hover::-webkit-scrollbar-thumb { background: #dcdcd6; }
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
+    /* ── Footer ── */
+    .footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 48px 40px;
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .footer a { color: inherit; text-decoration: underline; }
+
+    /* ── Responsive ── */
     @media (max-width: 860px) {
-      .page { grid-template-columns: 1fr; gap: 0; padding: 0; }
-      .sidebar {
-        position: static;
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid var(--line);
-        padding: 32px 24px;
-        text-align: center;
+      .navbar { padding: 0 20px; }
+      .navbar .site-name { font-size: 18px; }
+      .navbar nav a { padding: 6px 9px; font-size: 13px; }
+      .navbar nav a.active::after { left: 9px; right: 9px; }
+
+      .page-container { padding: 32px 20px 64px; }
+
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 32px;
       }
-      .avatar-wrap { margin: 0 auto 16px auto; }
-      .contact-list li { justify-content: center; }
-      .social { justify-content: center; }
-      .main { padding: 32px 24px 56px 24px; }
-      .exp-row { grid-template-columns: 1fr; gap: 4px; }
+
+      .profile {
+        position: relative;
+        top: 0;
+      }
+
+      .avatar-frame { width: 180px; height: 180px; }
+
+      .pub-inner { flex-direction: column; }
+      .pub-img { width: 100%; max-width: 360px; }
+
       .exp-grid { grid-template-columns: 1fr; }
-      .exp-tag { display: none; }
-      .pub-item { grid-template-columns: 1fr; }
-      .pub-thumb, #publications .pub-thumb, #ongoing .pub-thumb { width: 100%; max-width: 240px; }
-      #publications .pub-item, #ongoing .pub-item { grid-template-columns: 1fr; }
-      .sec-h { font-size: 20px; }
-      .topnav-inner { padding: 12px 20px; }
-      .nav-links a { padding: 6px 10px; font-size: 13.5px; }
+      .exp-row { grid-template-columns: 1fr; gap: 4px; }
+
+      .footer { padding: 0 20px 32px; }
     }
 
-    @media (max-width: 480px) {
-      .main { padding: 28px 18px 44px 18px; }
-      .brand { font-size: 16px; }
+    @media (max-width: 560px) {
+      .navbar { padding: 0 12px; gap: 6px; }
+      .navbar .site-name { font-size: 16px; }
+      .navbar nav { gap: 0; }
+      .navbar nav a { padding: 6px 6px; font-size: 12px; }
+      .navbar nav a.active::after { left: 6px; right: 6px; }
+      .page-container { padding: 24px 16px 64px; }
     }
   </style>
 </head>
 
 <body>
 
-<nav class="topnav">
-  <div class="topnav-inner">
-    <a class="brand" href="#top">Junyeong Ahn</a>
-    <ul class="nav-links">
-      <li><a href="#about">Home</a></li>
-      <li><a href="#news">News</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#awards">Honors</a></li>
-      <li><a href="#services">Services</a></li>
-    </ul>
-  </div>
-</nav>
+<!-- ════════════════ NAVBAR ════════════════ -->
+<header class="navbar">
+  <a href="#" class="site-name">Junyeong Ahn</a>
+  <nav>
+    <a href="#about" class="active">About</a>
+    <a href="#news">News</a>
+    <a href="#publications">Publications</a>
+    <a href="#experience">Experience</a>
+    <a href="#awards">Honors</a>
+    <a href="#services">Services</a>
+  </nav>
+</header>
 
-<div class="page" id="top">
+<!-- ════════════════ PAGE CONTAINER ════════════════ -->
+<div class="page-container">
+  <div class="two-col">
 
-  <aside class="sidebar">
-    <div class="avatar-wrap">
-      <img src="/authors/admin/justin_2026.jpeg" alt="Junyeong Ahn">
-    </div>
-
-    <h1 class="name">Junyeong Ahn</h1>
-
-    <ul class="contact-list">
-      <li><i class="fas fa-envelope"></i> justinahn [at] kaist.ac.kr</li>
-      <li><i class="fas fa-university"></i> KAIST GSAI &middot; DAVIAN Lab</li>
-    </ul>
-
-    <div class="social">
-      <a href="https://www.linkedin.com/in/junyeong-ahn-804571204/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-      <a href="https://github.com/justin4ai" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-      <a href="https://scholar.google.com/citations?user=BEF4v2gAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-      <a href="https://drive.google.com/file/d/1oOjyp0g_XnauO-aEyZWT4jjUgm037wJn/view?usp=sharing" target="_blank" rel="noopener" aria-label="CV"><i class="fas fa-file-pdf"></i></a>
-    </div>
-
-    <div class="interest-card">
-      <div class="interest-label">Research Interests</div>
-      <div class="interest-tags">
-        <span class="interest-tag accent">Digital Humans</span>
-        <span class="interest-tag">Video Generation</span>
-        <span class="interest-tag">Physical AI</span>
+    <!-- ── Left: Profile ── -->
+    <aside class="profile">
+      <div class="avatar-frame">
+        <img src="/authors/admin/justin_2026.jpeg" alt="Junyeong Ahn">
       </div>
-    </div>
-  </aside>
+      <h1>Junyeong Ahn</h1>
+      <div class="role">M.S./Ph.D. Student</div>
+      <div class="inst-logos">
+        <a href="https://davian.kaist.ac.kr/" target="_blank" rel="noopener"><img src="/images/logos/davian_logo.png" alt="DAVIAN Lab" style="width:100px"></a>
+        <a href="https://gsai.kaist.ac.kr/?lang=eng/" target="_blank" rel="noopener"><img src="/images/logos/kaistai_logo.png" alt="KAIST AI" style="width:120px"></a>
+      </div>
 
-  <main class="main">
+      <div class="social-links">
+        <a href="#" id="mail-link" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/junyeong-ahn-804571204/" title="LinkedIn" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/justin4ai" title="GitHub" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://scholar.google.com/citations?user=BEF4v2gAAAAJ" title="Google Scholar" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+        <a href="https://drive.google.com/file/d/1oOjyp0g_XnauO-aEyZWT4jjUgm037wJn/view?usp=sharing" title="CV" target="_blank" rel="noopener" aria-label="CV"><i class="fas fa-file-pdf"></i></a>
+      </div>
 
-    <section id="about">
-      <h2 class="sec-h">About Me</h2>
-      <p class="about-p">
-        I'm a first-year M.S./Ph.D. integrated student at
-        <a href="https://gsai.kaist.ac.kr/">KAIST AI</a>,
-        supervised by Prof. <a href="https://sites.google.com/site/jaegulchoo/">Jaegul Choo</a>.
-        I'm also a member of <a href="https://github.com/DAVIAN-Robotics">DAVIAN Robotics</a>.
-        I received B.E. in Data Science from
-        <a href="https://www.hanyang.ac.kr/">Hanyang University</a>. While pursuing the degree, I worked as an AI researcher on 2D face swapping, and as a research intern at
-        <a href="https://semiconductor.samsung.com/kr/">Samsung Electronics AI Center</a>.
-      </p>
-      <p class="about-p">
-        My research interest is in graphics and physically grounded generative models, bridging digital humans and embodied AI.
-        Feel free to reach out for research collaboration!
-      </p>
-
-
-    </section>
-
-    <section id="news">
-      <h2 class="sec-h">News</h2>
-      <ul class="news-list">
-        <li><span class="news-date">Dec 2026</span><span class="news-text"><strong>OmniShowcase</strong> is accepted to <strong>ICLR 2027</strong>!</span><a class="news-hf" href="https://huggingface.co/papers/2610.35684" target="_blank" rel="noopener">HF Daily Papers #1</a><span class="news-new">NEW</span></li>
-        <li><span class="news-date">Dec 2026</span><span class="news-text"><strong>VolS-GS</strong> is accepted to <strong>ICLR 2027</strong>!</span><span class="news-new">NEW</span></li>
-        <li class="old"><span class="news-date">Oct 2026</span><span class="news-text">Serving as a reviewer for <strong>ICLR 2027</strong>.</span></li>
-        <li class="old"><span class="news-date">Jun 2026</span><span class="news-text">Awarded <strong>Hyundai Motor CMK Scholarship</strong> as a representative!</span></li>
-        <li class="old"><span class="news-date">Apr 2026</span><span class="news-text"><strong>EGLOCE</strong> is now on arXiv!</span></li>
-        <li class="old"><span class="news-date">Nov 2025</span><span class="news-text"><strong>TexAvatars</strong> is accepted to <strong>3DV 2026</strong>!</span></li>
-      </ul>
-    </section>
-
-    <section id="publications">
-      <h2 class="sec-h">Publications</h2>
-      <p class="pub-note">* equal contribution &middot; &dagger; corresponding author &middot; &Dagger; advisee</p>
-
-      <ul class="pub-list">
-          <li class="pub-item">
-            <div class="pub-thumb"><img src="/papers/images/relighting.jpg" alt=""></div>
-            <div>
-              <h3 class="pub-title">Human-Centric Video Relighting</h3>
-              <p class="pub-venue"><span class="badge">In Progress (First Author)</span></p>
-            </div>
-          </li>
-
-          <li class="pub-item">
-            <div class="pub-thumb"><img src="/papers/images/emb.png" alt=""></div>
-            <div>
-              <h3 class="pub-title">Fine-Grained Representation for Robot Manipulation</h3>
-              <p class="pub-venue"><span class="badge">In Progress (Co-First Author)</span></p>
-            </div>
-          </li>
-
-          <li class="pub-item">
-            <div class="pub-thumb"><video src="/papers/videos/vols-gs.mp4?v=2" poster="/papers/videos/vols-gs.jpg" autoplay loop muted playsinline preload="none"></video></div>
-            <div>
-              <h3 class="pub-title">VolS-GS: Relightable Gaussian Splatting with Volumetric Subsurface Scattering</h3>
-              <p class="pub-authors"><strong>J. Ahn</strong>, <a href="https://sites.google.com/site/jaegulchoo/" target="_blank" rel="noopener">J. Choo</a><sup>&dagger;</sup></p>
-              <p class="pub-venue"><span class="badge badge-accepted">ICLR 2027</span></p>
-              <div class="pub-links">
-                <a class="pub-link" href="https://arxiv.org/pdf/2610.04007"><i class="fas fa-file-pdf"></i> Paper</a>
-                <a class="pub-link" href="https://justin4ai.github.io/VolS-GS/"><i class="fas fa-globe"></i> Project Page</a>
-              </div>
-            </div>
-          </li>
-
-          <li class="pub-item">
-            <div class="pub-thumb"><video src="/papers/videos/mv-conditioned.mp4?v=2" poster="/papers/videos/mv-conditioned.jpg" autoplay loop muted playsinline preload="none"></video></div>
-            <div>
-              <h3 class="pub-title">OmniShowcase: Omnidirectional Subject-Consistent Video Generation from Multi-View Images</h3>
-              <p class="pub-authors"><strong>*J. Ahn</strong>, *G. Kim<sup>&Dagger;</sup>, *<a href="https://kinam0252.github.io/" target="_blank" rel="noopener">K. Kim</a>, G. Kim, H. Jung, <a href="https://whit3snow.github.io/" target="_blank" rel="noopener">H. Jang</a>, <a href="https://sites.google.com/site/jaegulchoo/" target="_blank" rel="noopener">J. Choo</a><sup>&dagger;</sup></p>
-              <p class="pub-venue"><span class="badge badge-accepted">ICLR 2027</span> <a class="badge badge-hf" href="https://huggingface.co/papers/2610.35684" target="_blank" rel="noopener">🤗 HF Daily Papers #1</a></p>
-              <div class="pub-links">
-                <a class="pub-link" href="https://arxiv.org/pdf/2610.35684"><i class="fas fa-file-pdf"></i> Paper</a>
-                <a class="pub-link" href="https://justin4ai.github.io/OmniShowcase/"><i class="fas fa-globe"></i> Project Page</a>
-              </div>
-            </div>
-          </li>
-
-          <li class="pub-item">
-            <div class="pub-thumb"><video src="/papers/videos/texavatars.mp4?v=2" poster="/papers/videos/texavatars.jpg" autoplay loop muted playsinline preload="none"></video></div>
-            <div>
-              <h3 class="pub-title">TexAvatars: Hybrid Texel-3D Representations for Stable Rigging of Photorealistic Gaussian Head Avatars</h3>
-              <p class="pub-authors">*<a href="https://leejesse.github.io/" target="_blank" rel="noopener">J. Lee</a>, <strong>*J. Ahn</strong>, <a href="https://keh0t0.github.io/" target="_blank" rel="noopener">T. Kang</a>, <a href="https://sites.google.com/site/jaegulchoo/" target="_blank" rel="noopener">J. Choo</a><sup>&dagger;</sup></p>
-              <p class="pub-venue"><span class="badge badge-accepted">3DV 2026</span></p>
-              <div class="pub-links">
-                <a class="pub-link" href="https://arxiv.org/pdf/2512.21099"><i class="fas fa-file-pdf"></i> Paper</a>
-                <a class="pub-link" href="https://summertight.github.io/TexAvatars/"><i class="fas fa-globe"></i> Project Page</a>
-              </div>
-            </div>
-          </li>
-
-          <li class="pub-item">
-            <div class="pub-thumb"><img src="/papers/images/egloce_thumbnail.png" alt=""></div>
-            <div>
-              <h3 class="pub-title">EGLOCE: Training-Free Energy-Guided Latent Optimization for Concept Erasure</h3>
-              <p class="pub-authors"><strong>*J. Ahn</strong>, *S. Yoon, <a href="https://baiksung.github.io/" target="_blank" rel="noopener">S. Baik</a><sup>&dagger;</sup></p>
-              <p class="pub-venue"><span class="badge">arXiv</span></p>
-              <div class="pub-links">
-                <a class="pub-link" href="https://arxiv.org/pdf/2604.09405"><i class="fas fa-file-pdf"></i> Paper</a>
-              </div>
-            </div>
-          </li>
-
-          <li class="pub-item">
-            <div class="pub-thumb"><img src="/papers/images/Robot sensor collar.png" alt=""></div>
-            <div>
-              <h3 class="pub-title">Digital Health Sensor Data in Autism: Developing Few Shot Learning Approaches for Traditional Machine Learning Classifiers</h3>
-              <p class="pub-authors"><a href="https://www.caseybennett.com/" target="_blank" rel="noopener">C. C. Bennett</a>, C. Stanojevic, J. Oh, <strong>J. Ahn</strong>, Y. Jeon, K. Son, N. Abbott</p>
-              <p class="pub-venue"><span class="badge badge-accepted">IEEE BSN 2024</span></p>
-              <div class="pub-links">
-                <a class="pub-link" href="https://www.researchgate.net/publication/385659358_Digital_Health_Sensor_Data_in_Autism_Developing_Few_Shot_Learning_Approaches_for_Traditional_Machine_Learning_Classifiers"><i class="fas fa-file-pdf"></i> Paper</a>
-              </div>
-            </div>
-          </li>
-      </ul>
-    </section>
-
-    <section id="mentoring">
-      <h2 class="sec-h">Mentored Students</h2>
-      <ul class="mentee-list">
-        <li><strong>G. Kim</strong> (2026–now):
-          <ul class="mentee-proj">
-            <li>OmniShowcase (ICLR 2027)</li>
-            <li>Fine-Grained Representation (Ongoing)</li>
-          </ul>
-        </li>
-      </ul>
-    </section>
-
-    <section id="experience">
-      <h2 class="sec-h">Experience</h2>
-
-      <div class="exp-grid">
-        <div class="exp-item">
-          <img class="exp-logo" src="/images/logos/samsung_2.png" alt="Samsung">
-          <div>
-            <span class="exp-org">Samsung Electronics</span>
-            <span class="exp-date">Mar 2025 – Jun 2025</span>
-            <div class="exp-pos">Research Intern, AI Center</div>
-          </div>
-        </div>
-        <div class="exp-item">
-          <img class="exp-logo" src="/images/logos/dob.png" alt="dob Studio">
-          <div>
-            <span class="exp-org">dob Studio Inc.</span>
-            <span class="exp-date">Sep 2023 – Oct 2024</span>
-            <div class="exp-pos">AI Researcher, R&amp;D Center</div>
-          </div>
-        </div>
-        <div class="exp-item">
-          <img class="exp-logo" src="/images/logos/dpe2.png" alt="DePaul">
-          <div>
-            <span class="exp-org">DePaul University</span>
-            <span class="exp-date">Nov 2022 – Sep 2024</span>
-            <div class="exp-pos">Research Intern, <a href="https://www.caseybennett.com/">Data Science Innovation Lab</a></div>
-          </div>
+      <div class="research-interests">
+        <h3>Research Interests</h3>
+        <div class="interest-tags">
+          <span class="interest-tag">Digital Humans</span>
+          <span class="interest-tag">Video Generation</span>
+          <span class="interest-tag">Embodied AI</span>
         </div>
       </div>
-    </section>
+    </aside>
 
-    <section id="awards">
-      <h2 class="sec-h">Honors &amp; Awards</h2>
-      <ul class="exp-list">
-        <li class="exp-row">
-          <div class="exp-date">Jun 2026 – 2030</div>
-          <div>
-            <div><span class="exp-org">Hyundai Motor Chung Mong-Koo Foundation Scholarship</span> <span class="exp-place">(Graduate Science &amp; Technology Scholar)</span> <span style="float:right">🏅 Scholar Representative</span></div>
-            <div class="exp-pos">Full fellowship of KRW 7,000,000 (~USD 5,000) per semester throughout the M.S.–Ph.D. program, awarded for outstanding academic and research potential.</div>
+    <!-- ── Right: Content ── -->
+    <div class="content">
+
+      <!-- About -->
+      <section id="about">
+        <h2>About</h2>
+        <div class="about-text">
+          <p>
+            I'm a first-year M.S./Ph.D. integrated student at
+            <a href="https://gsai.kaist.ac.kr/" target="_blank" rel="noopener">KAIST AI</a>,
+            supervised by Prof. <a href="https://sites.google.com/site/jaegulchoo/" target="_blank" rel="noopener">Jaegul Choo</a>.
+            I'm also a member of <a href="https://github.com/DAVIAN-Robotics" target="_blank" rel="noopener">DAVIAN Robotics</a>.
+            I received B.E. in Data Science from
+            <a href="https://www.hanyang.ac.kr/" target="_blank" rel="noopener">Hanyang University</a>. While pursuing the degree, I worked as an AI researcher on 2D face swapping, and as a research intern at
+            <a href="https://semiconductor.samsung.com/kr/" target="_blank" rel="noopener">Samsung Electronics AI Center</a>.
+          </p>
+          <p>
+            My research interest is in graphics and physically grounded generative models, bridging digital humans and embodied AI.
+            Feel free to reach out for research collaboration!
+          </p>
+        </div>
+      </section>
+
+      <!-- News -->
+      <section id="news">
+        <h2>News</h2>
+        <ul class="news-list" id="news-list">
+          <li><span class="news-new">NEW</span><span class="news-year">Dec 2026</span> <strong>OmniShowcase</strong> is accepted to <strong class="news-venue">ICLR 2027</strong> 🎉 <a class="news-hf" href="https://huggingface.co/papers/2610.35684" target="_blank" rel="noopener">HF Daily Papers #1</a></li>
+          <li><span class="news-new">NEW</span><span class="news-year">Dec 2026</span> <strong>VolS-GS</strong> is accepted to <strong class="news-venue">ICLR 2027</strong> 🎉</li>
+          <li><span class="news-year">Oct 2026</span> Serving as a reviewer for <strong>ICLR 2027</strong>.</li>
+          <li><span class="news-year">Jun 2026</span> Awarded <strong>Hyundai Motor CMK Scholarship</strong> as a representative 🏆</li>
+          <li><span class="news-year">Apr 2026</span> <strong>EGLOCE</strong> is now on arXiv!</li>
+          <li><span class="news-year">Nov 2025</span> <strong>TexAvatars</strong> is accepted to <strong class="news-venue">3DV 2026</strong> 🎉</li>
+        </ul>
+      </section>
+
+      <!-- Publications -->
+      <section id="publications">
+        <div class="section-header">
+          <h2>Publications</h2>
+          <div class="pub-filter" role="tablist" aria-label="Filter publications">
+            <button type="button" class="active" data-filter="all" role="tab" aria-selected="true">All (7)</button>
+            <button type="button" data-filter="selected" role="tab" aria-selected="false">Selected (3)</button>
           </div>
-        </li>
-      </ul>
-    </section>
+        </div>
+        <p class="pub-note">* equal contribution &middot; &dagger; corresponding author &middot; &Dagger; advisee</p>
 
-    <section id="services">
-      <h2 class="sec-h">Academic Services</h2>
+        <!-- Human-Centric Video Relighting -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><img src="/papers/images/relighting.jpg" alt=""></div>
+            <div class="pub-body">
+              <h3>LuxCast: Casting Any Light for Human-Centric Video Relighting</h3>
+              <div class="authors"><strong>J. Ahn</strong>, J. Choo</div>
+              <div class="venue">In Progress</div>
+            </div>
+          </div>
+        </div>
 
-      <div class="year-group">
-        <div class="year-label">Conference Reviewer</div>
+        <!-- Fine-Grained Representation -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><img src="/papers/images/emb.png" alt=""></div>
+            <div class="pub-body">
+              <h3>DexDeR: Depth Representation for Dexterous Robot Manipulation</h3>
+              <div class="authors"><strong>*J. Ahn</strong>, *D. Hwang, *G. Kim, B. Koo, B. Lee, J. Park, E. Shin, H. Lee, J. Choo</div>
+              <div class="venue">Under Review</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VolS-GS -->
+        <div class="pub highlight">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="/papers/videos/vols-gs.mp4?v=2" poster="/papers/videos/vols-gs.jpg" preload="none" autoplay loop muted playsinline></video></div>
+            <div class="pub-body">
+              <h3>VolS-GS: Relightable Gaussian Splatting with Volumetric Subsurface Scattering</h3>
+              <div class="authors"><strong>J. Ahn</strong>, J. Choo<sup>&dagger;</sup></div>
+              <div class="venue">ICLR 2027</div>
+              <div class="pub-links">
+                <a href="https://arxiv.org/pdf/2610.04007" target="_blank" rel="noopener">Paper</a>
+                <a href="https://justin4ai.github.io/VolS-GS/" target="_blank" rel="noopener">Project Page</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OmniShowcase -->
+        <div class="pub highlight">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="/papers/videos/mv-conditioned.mp4?v=2" poster="/papers/videos/mv-conditioned.jpg" preload="none" autoplay loop muted playsinline></video></div>
+            <div class="pub-body">
+              <h3>OmniShowcase: Omnidirectional Subject-Consistent Video Generation from Multi-View Images</h3>
+              <div class="authors"><strong>*J. Ahn</strong>, *G. Kim<sup>&Dagger;</sup>, *K. Kim, G. Kim, H. Jung, H. Jang, J. Choo<sup>&dagger;</sup></div>
+              <div class="venue">ICLR 2027 <a class="badge-hf" href="https://huggingface.co/papers/2610.35684" target="_blank" rel="noopener">🤗 HF Daily Papers #1</a></div>
+              <div class="pub-links">
+                <a href="https://arxiv.org/pdf/2610.35684" target="_blank" rel="noopener">Paper</a>
+                <a href="https://justin4ai.github.io/OmniShowcase/" target="_blank" rel="noopener">Project Page</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TexAvatars -->
+        <div class="pub highlight">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="/papers/videos/texavatars.mp4?v=2" poster="/papers/videos/texavatars.jpg" preload="none" autoplay loop muted playsinline></video></div>
+            <div class="pub-body">
+              <h3>TexAvatars: Hybrid Texel-3D Representations for Stable Rigging of Photorealistic Gaussian Head Avatars</h3>
+              <div class="authors">*J. Lee, <strong>*J. Ahn</strong>, T. Kang, J. Choo<sup>&dagger;</sup></div>
+              <div class="venue">3DV 2026</div>
+              <div class="pub-links">
+                <a href="https://arxiv.org/pdf/2512.21099" target="_blank" rel="noopener">Paper</a>
+                <a href="https://summertight.github.io/TexAvatars/" target="_blank" rel="noopener">Project Page</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EGLOCE -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><img src="/papers/images/egloce_thumbnail.png" alt=""></div>
+            <div class="pub-body">
+              <h3>EGLOCE: Training-Free Energy-Guided Latent Optimization for Concept Erasure</h3>
+              <div class="authors"><strong>*J. Ahn</strong>, *S. Yoon, S. Baik<sup>&dagger;</sup></div>
+              <div class="venue">arXiv</div>
+              <div class="pub-links">
+                <a href="https://arxiv.org/pdf/2604.09405" target="_blank" rel="noopener">Paper</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IEEE BSN 2024 -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><img src="/papers/images/Robot sensor collar.png" alt=""></div>
+            <div class="pub-body">
+              <h3>Digital Health Sensor Data in Autism: Developing Few Shot Learning Approaches for Traditional Machine Learning Classifiers</h3>
+              <div class="authors">C. C. Bennett, C. Stanojevic, J. Oh, <strong>J. Ahn</strong>, Y. Jeon, K. Son, N. Abbott</div>
+              <div class="venue">IEEE BSN 2024</div>
+              <div class="pub-links">
+                <a href="https://www.researchgate.net/publication/385659358_Digital_Health_Sensor_Data_in_Autism_Developing_Few_Shot_Learning_Approaches_for_Traditional_Machine_Learning_Classifiers" target="_blank" rel="noopener">Paper</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mentored Students -->
+      <section id="mentoring">
+        <h2>Mentored Students</h2>
+        <ul class="mentee-list">
+          <li><strong>G. Kim</strong> (2026&ndash;now):
+            <ul class="mentee-proj">
+              <li>OmniShowcase (ICLR 2027)</li>
+              <li>DexDeR (Under Review)</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="exp-grid">
+          <div class="exp-card">
+            <img class="exp-logo" src="/images/logos/samsung_2.png" alt="Samsung">
+            <div>
+              <span class="exp-org">Samsung Electronics</span>
+              <span class="exp-date">Mar 2025 &ndash; Jun 2025</span>
+              <div class="exp-pos">Research Intern, AI Center</div>
+            </div>
+          </div>
+          <div class="exp-card">
+            <img class="exp-logo" src="/images/logos/dob.png" alt="dob Studio">
+            <div>
+              <span class="exp-org">dob Studio Inc.</span>
+              <span class="exp-date">Sep 2023 &ndash; Oct 2024</span>
+              <div class="exp-pos">AI Researcher, R&amp;D Center</div>
+            </div>
+          </div>
+          <div class="exp-card">
+            <img class="exp-logo" src="/images/logos/dpe2.png" alt="DePaul">
+            <div>
+              <span class="exp-org">DePaul University</span>
+              <span class="exp-date">Nov 2022 &ndash; Sep 2024</span>
+              <div class="exp-pos">Research Intern, Data Science Innovation Lab</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Honors & Awards -->
+      <section id="awards">
+        <h2>Honors &amp; Awards</h2>
         <ul class="exp-list">
           <li class="exp-row">
-            <div class="exp-date">2027</div>
+            <div class="exp-date">Jun 2026 &ndash; 2030</div>
             <div>
-              <div><span class="exp-org">ICLR</span></div>
+              <div><span class="exp-org">Hyundai Motor Chung Mong-Koo Foundation Scholarship</span> <span class="exp-place">(Graduate Science &amp; Technology Scholar)</span> <span style="float:right">🏅 Scholar Representative</span></div>
+              <div class="exp-pos">Full fellowship of KRW 7,000,000 (~USD 5,000) per semester throughout the M.S.&ndash;Ph.D. program, awarded for outstanding academic and research potential.</div>
             </div>
           </li>
         </ul>
-      </div>
-    </section>
+      </section>
 
-    <footer>
-      &copy; <span id="year"></span> Junyeong Ahn - Draft borrowed from <a href="https://junxuan-li.github.io/" target="_blank" rel="noopener">Junxuan Li</a>
-    </footer>
+      <!-- Academic Services -->
+      <section id="services">
+        <h2>Academic Services</h2>
+        <div class="year-group">
+          <div class="year-label">Conference Reviewer</div>
+          <ul class="exp-list">
+            <li class="exp-row">
+              <div class="exp-date">2027</div>
+              <div><span class="exp-org">ICLR</span></div>
+            </li>
+          </ul>
+        </div>
+      </section>
 
-  </main>
+    </div>
+  </div>
 </div>
+
+<footer class="footer">
+  &copy; <span id="year"></span> Junyeong Ahn - Draft borrowed from <a href="https://junxuan-li.github.io/" target="_blank" rel="noopener">Junxuan Li</a>
+</footer>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('mail-link').href = 'mailto:' + ['justinahn', 'kaist.ac.kr'].join('@');
+
+  document.querySelectorAll('section h2, .pub, .exp-card, .exp-row, .mentee-list, .about-text, .news-list li').forEach(el => {
+    el.classList.add('reveal');
+  });
+
+  // Lazy-load videos on scroll
+  function loadVideo(video) {
+    if (video && video.dataset.src) {
+      video.src = video.dataset.src;
+      video.removeAttribute('data-src');
+      video.play().catch(() => {});
+    }
+  }
+
+  document.querySelectorAll('.pub-img video').forEach(video => {
+    video.dataset.src = video.getAttribute('src');
+    video.removeAttribute('src');
+    video.load();
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        loadVideo(entry.target.querySelector('video[data-src]'));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px 100px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Publications All / Selected filter
+  const filterBtns = document.querySelectorAll('.pub-filter button');
+  const pubs = document.querySelectorAll('#publications .pub');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.filter;
+      filterBtns.forEach(b => {
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', String(isActive));
+      });
+      pubs.forEach(pub => {
+        const hide = mode === 'selected' && !pub.classList.contains('highlight');
+        pub.classList.toggle('filtered-out', hide);
+        if (!hide) {
+          pub.classList.add('visible');
+          loadVideo(pub.querySelector('video[data-src]'));
+        }
+      });
+    });
+  });
+
+  // Active nav link highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.navbar nav a');
+
+  function updateActiveNav() {
+    let current = sections[0].getAttribute('id');
+    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+    if (nearBottom) {
+      current = sections[sections.length - 1].getAttribute('id');
+    } else {
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 110) {
+          current = section.getAttribute('id');
+        }
+      });
+    }
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
 </script>
 
 </body>
