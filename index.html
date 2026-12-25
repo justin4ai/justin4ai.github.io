@@ -688,8 +688,8 @@
         <div class="section-header">
           <h2>Publications</h2>
           <div class="pub-filter" role="tablist" aria-label="Filter publications">
-            <button type="button" class="active" data-filter="all" role="tab" aria-selected="true">All (6)</button>
-            <button type="button" data-filter="selected" role="tab" aria-selected="false">Selected (3)</button>
+            <button type="button" class="active" data-filter="selected" role="tab" aria-selected="true">Selected (3)</button>
+            <button type="button" data-filter="all" role="tab" aria-selected="false">All (6)</button>
           </div>
         </div>
         <p class="pub-note">* equal contribution &middot; &dagger; corresponding author &middot; &Dagger; advisee</p>
@@ -921,6 +921,10 @@
       });
     });
   });
+
+  // Default view: Selected
+  const defaultFilter = document.querySelector('.pub-filter button.active');
+  if (defaultFilter) defaultFilter.click();
 
   // Active nav link highlighting
   const sections = document.querySelectorAll('section[id]');
